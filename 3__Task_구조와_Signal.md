@@ -157,3 +157,20 @@ void Motor_task ()
 * 이게 Embedded System에서의 Task 구조 전부다!!
 * Task를 이렇게 만들어 놓으면 죽을 때 까지 죽지 않는다.
 
+### Task
+* Scheduling의 기본 단위
+* Context Switching의 기본 단위
+* Task 단위로 일을 나누어 System을 만드는게 기본
+* Task는 Process 또는 Thread로 구현된다
+> Task(Process 또는 Thread)는 Scheduling(Context Switching)의 기본 단위
+
+### Process
+* 자신 만의 Memory Space를 할당 받는다
+* Process는 각자의 Memory 공간이 분리되어 있다
+* Process 간에는 특별한 방법을 이용하지 않고는 Data 공유가 되지 않는다
+> Data 공유 또는 다른 Process에서 사용하고 있는 전역변수에 접근하기 위해서는, System call 같은 특수한 interface 이용해야한다
+
+### Thread
+* 모든 주소 공간이 공유된다
+* Thread 간에 주소 공간 자유자재로 넘나 들 수 있다
+> 전역 변수 공유 문제 발생 할 수 있다
