@@ -152,7 +152,7 @@ void Motor_task ()
 
 * 위 code 는 아래 그림과 같은 sequence로 동작한다.
 
-<img src="http://pds15.egloos.com/pds/200908/10/90/c0098890_4a800a96bd19e.jpg" width="50%"/>
+<img src="http://pds15.egloos.com/pds/200908/10/90/c0098890_4a800a96bd19e.jpg" width="75%"/>
 
 * 이게 Embedded System에서의 Task 구조 전부다!!
 * Task를 이렇게 만들어 놓으면 죽을 때 까지 죽지 않는다.
