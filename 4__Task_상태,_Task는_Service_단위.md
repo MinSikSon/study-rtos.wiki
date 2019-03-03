@@ -140,7 +140,7 @@ void cook _task()
 * IRQ Exception 발생 -> IRQ mode로 전환 -> Interrupt cjfl
 * IRQ mode 에서 Interrupt를 처리해주는 routine == Interrupt Service Routine(ISR)
 * 손님이 오는 것을 Interrupt라 할 수 있다.
-* 손님이 오는 순간 IRQ mode로 바뀌면서 실행되는 함수를 customer_isr(void)라고 하면.. C Level의 ISR 만드려면, ARMdptjsms __irq 예약어를 사용해서 만든다. (IRQ_Handler 구현 때 다룸)
+* 손님이 오는 순간 IRQ mode로 바뀌면서 실행되는 함수를 customer_isr(void)라고 하면.. C Level의 ISR 만드려면, ARM에서는 __irq 예약어를 사용해서 만든다. (IRQ_Handler 구현 때 다룸)
 
 <pre><code>
 void customer_isr (void)
@@ -149,5 +149,9 @@ void customer_isr (void)
     clear_interrupt_source (customer_coming);
 }
 </code></pre>
+
+* 손님이 오는 순간을 customer_isr 라고 했는데, 손님이 오는 순간 customer_comming interrupt가 걸리면서 IRQ_Handler가 불려지고, 이 ISR은 SRV_SIGNAL을 waiter_task()한테 날린다. 이하는 똑같이 waiter_task() 및 cook_task() 가 동작한다
+* ISR 마지막에 costomer_comming interrupt를 clear해 주는 code가 있다.(이를 해주지 않으면, interrupt가 중복해서 뜨게 된다)
+
 
 
