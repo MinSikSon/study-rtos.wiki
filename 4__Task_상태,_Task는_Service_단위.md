@@ -77,7 +77,77 @@ void waiter_task()
 
 ### signal 예시 2) 식당 예시 + task 변형(서로 일 시키기도 하고, task가 여러 가지 일을 할 수 있도록)
 * waiter_task() 변형!
-* signal은 어떤 word type의 전역변수의 각 bit 별로 할일이 약소괴어 있다고 가정.
+* signal은 어떤 word type의 전역변수의 각 bit 별로 할일이 약속되어 있다고 가정.
 > word type : bit(0 or 1), byte(8 bits), word(16 bits)
+
+<pre><code>
+void waiter_task()
+{
+    waiter_task_init();   
+
+    while (1)
+    {
+        wait_siganl (SRV_SIGNAL || DELIEVER_SIGNAL);
+        sig = get_signal (); 
+ 
+        if ((sig & SRV_SIGNAL) != 0)
+        {
+            clear_signal (SRV_SIGNAL);
+            어서옵셔. 인사하고;      
+            물도 갖다주고;               
+            주문도 받아주고;   
+            send_signal ( cook_task, COOK_SIGNAL);         
+        }
+ 
+        if ((sig & DELIEVER_SIGNAL)
+        {
+            clear_signal (DELIVER_SIGNAL);
+            음식을 손님에게 가져다 주자 영차;
+        }
+    } /* while (1) */
+}
+</code></pre>
+
+<pre><code>
+void cook _task()
+{
+    cook_task_init();   
+
+    while (1)
+    {
+        wait_siganl (COOK_SIGNAL);
+        sig = get_signal (); 
+ 
+        if ((sig & COOK_SIGNAL) != 0)
+        {
+            clear_signal (COOK_SIGNAL);
+            열심히 요리를 하자;  
+            send_signal (waiter_task, DELIVER_SIGNAL);         
+        }
+    } /* while (1) */
+}
+</code></pre>
+
+* waiter_task()는 두 가지 일을 할 수 있는 task가 되었다.
+* cook_task()는 COOK_SIGNAL 을 받아 요리를 한 뒤 -> send_signal(waiter_task, DELIEVER_SIGNAL)을 waiter_task()에게 날리면 -> waiter_task()는 DELIEVER_SIGNAL을 처리한다.
+
+### Interrupt
+* Task에서 일을 처리하는 것 이외에 Interrupt가 발생해서 일을 처리해야 하는 경우도 있다.
+* Hardware로 부터 전달되는 전기 신호에 의해 발생
+* 비정기적(asynchronous)으로 System에 input을 넣어준다.
+* interrupt가 발생하는것 == (ARM의 경우) IRQ Exception 발생
+> IRQ : Interrupt ReQuest
+* IRQ Exception 발생 -> IRQ mode로 전환 -> Interrupt cjfl
+* IRQ mode 에서 Interrupt를 처리해주는 routine == Interrupt Service Routine(ISR)
+* 손님이 오는 것을 Interrupt라 할 수 있다.
+* 손님이 오는 순간 IRQ mode로 바뀌면서 실행되는 함수를 customer_isr(void)라고 하면.. C Level의 ISR 만드려면, ARMdptjsms __irq 예약어를 사용해서 만든다. (IRQ_Handler 구현 때 다룸)
+
+<pre><code>
+void customer_isr (void)
+{
+    send_signal (waiter_task, SRV_SIGNAL);
+    clear_interrupt_source (customer_coming);
+}
+</code></pre>
 
 
