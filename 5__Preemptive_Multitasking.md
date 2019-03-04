@@ -23,3 +23,6 @@
 
 ### ex. customer_isr > waiter_task > cook_task 순의 priority
 <img src="http://thumbnail.egloos.net/600x0/http://pds17.egloos.com/pds/200908/12/90/c0098890_4a82a94d782eb.jpg" width="80%" />
+
+> IRET : Interrupt Return <br>
+> IRETD : Interrupt Return Double 
